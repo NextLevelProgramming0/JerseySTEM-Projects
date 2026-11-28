@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+
+  <style>
+    /**
+     * Set the overall layout and appearance of the confirmation page.
+     * Keep everything centered so the page is easy to read.
+     */
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /**
+     * Display the script information inside a separate section
+     * so users can easily see which script they're reviewing.
+     */
+    .details {
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    /**
+     * Set the size, spacing, and appearance of both buttons.
+     */
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /**
+     * Use a gray button for leaving the script alone.
+     */
+    .leave {
+      background: #6c757d;
+      color: white;
+    }
+
+    /**
+     * Use a red button for marking the script inactive
+     * so users can clearly recognize the action.
+     */
+    .inactive {
+      background: #dc3545;
+      color: white;
+    }
+
+    /**
+     * Make disabled buttons look different
+     * so users know they can't click them again.
+     */
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!--
+    Display the title of the BPA-742 confirmation page.
+  -->
+  <h2>BPA-742 - Script Status Confirmation</h2>
+
+  <!--
+    Show the script name and function name passed from the Web App.
+    Store these values so JavaScript can use them when updating the script.
+  -->
+  <div
+    id="scriptDetails"
+    class="details"
+    data-script-name="<?= scriptName ?>"
+    data-function-name="<?= functionName ?>"
+  >
+    <p><strong>Name:</strong> <?= scriptName ?></p>
+    <p><strong>Function:</strong> <?= functionName ?></p>
+  </div>
+
+  <!--
+    Ask the user to confirm whether the script should be marked inactive.
+  -->
+  <p>Would you like to mark this script inactive?</p>
+
+  <!--
+    Leave the script active without making any database changes.
+  -->
+  <button class="leave" onclick="leaveAlone()">
+    Leave Script Alone
+  </button>
+
+  <!--
+    Send the request to mark the selected script inactive.
+  -->
+  <button class="inactive" onclick="markInactive()">
+    Mark Script Inactive
+  </button>
+
+  <!--
+    Display a message showing whether the action succeeded or failed.
+  -->
+  <p id="result" role="status"></p>
+
+  <script>
+
+    /**
+     * Get the script details stored in the HTML page
+     * so we know which script the user is working with.
+     */
+    const details = document.getElementById("scriptDetails");
+    const scriptName = details.dataset.scriptName;
+    const functionName = details.dataset.functionName;
+
+    /**
+     * Enable or disable both buttons.
+     * This prevents someone from submitting the same action multiple times.
+     */
+    function disableButtons(disabled) {
+      document.querySelectorAll("button")
+        .forEach(button => button.disabled = disabled);
+    }
+
+    /**
+     * Leave the script alone when the user selects that option.
+     * No database changes are made, and the script stays active.
+     */
+    function leaveAlone() {
+      disableButtons(true);
+
+      /**
+       * Let the user know their decision was saved on the page
+       * without changing the script's status.
+       */
+      document.getElementById("result").textContent =
+        "No changes were made. The script remains active.";
+    }
+
+    /**
+     * Mark the selected script inactive when the user confirms.
+     * The actual database update is handled by Google Apps Script.
+     */
+    function markInactive() {
+
+      /**
+       * Disable both buttons while the request is being processed.
+       */
+      disableButtons(true);
+
+      /**
+       * Show a message so the user knows the update is in progress.
+       */
+      document.getElementById("result").textContent =
+        "Updating script status...";
+
+      /**
+       * Call the markScriptInactive function in the Apps Script project
+       * and pass the script name and function name.
+       */
+      google.script.run
+
+        /**
+         * Show the response returned by Apps Script
+         * when the database update finishes successfully.
+         */
+        .withSuccessHandler(function(message) {
+          document.getElementById("result").textContent =
+            message;
+        })
+
+        /**
+         * Display the error if the update fails.
+         * Enable the buttons again so the user can retry.
+         */
+        .withFailureHandler(function(error) {
+          document.getElementById("result").textContent =
+            "Error: " + error.message;
+
+          disableButtons(false);
+        })
+
+        /**
+         * Send the selected script information
+         * to the server-side function that updates the database.
+         */
+        .markScriptInactive(scriptName, functionName);
+    }
+  </script>
+</body>
+</html>
