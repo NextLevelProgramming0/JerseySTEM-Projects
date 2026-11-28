@@ -4,7 +4,7 @@
 
 This repository contains software development and automation projects I completed as a volunteer developer with **JerseySTEM's Tech Business Process Automation (Tech.BPA) team**.
 
-My work focuses on improving internal automation processes, database reliability, script monitoring, and data extraction using technologies such as **MySQL, Google Apps Script, JavaScript, Regular Expressions, Git, GitHub, and GitLab**.
+My work focuses on improving internal automation processes, database reliability, script monitoring, inactive-script tracking, and data extraction using technologies such as **MySQL, Google Apps Script, JavaScript, Regular Expressions, Git, GitHub, and GitLab**.
 
 This repository combines my JerseySTEM projects into one location to demonstrate the development, database, automation, and problem-solving experience I gained while contributing to the organization.
 
@@ -78,6 +78,29 @@ The application monitors JerseySTEM's MySQL script tracking data and identifies 
 
 ---
 
+### 3. Mark Scripts as Inactive (BPA-742)
+
+**Folder:** [`Mark-scripts-as-inactive`](./Mark-scripts-as-inactive)
+
+This project adds a confirmation workflow to the script tracker. When a Slack alert identifies a script that has stopped running successfully, an authorized team member can review the script and function and mark the tracker entry inactive if the automation has been retired.
+
+### Key Features
+
+* Finds active scripts whose last successful execution was more than three days ago
+* Sends Slack alerts with links to a Google Apps Script confirmation page
+* Checks authorization before displaying the page and before updating the tracker
+* Sets `is_active` to false and records the change in `inactive_date`
+
+### Technologies
+
+* Google Apps Script
+* JavaScript
+* HTML and CSS
+* MySQL and SQL
+* Slack Integration
+
+---
+
 ## Repository Structure
 
 ```text
@@ -88,6 +111,10 @@ JerseySTEM-Projects/
 │   └── ...
 │
 ├── Script-Tracker-Monitor/
+│   ├── README.md
+│   └── ...
+│
+├── Mark-scripts-as-inactive/
 │   ├── README.md
 │   └── ...
 │
@@ -130,6 +157,7 @@ These projects demonstrate experience with:
 * JavaScript
 * Slack integrations
 * Database-driven monitoring
+* Authorized web app workflows and parameterized SQL updates
 * Debugging existing code
 * Working with legacy and existing systems
 * Git version control
