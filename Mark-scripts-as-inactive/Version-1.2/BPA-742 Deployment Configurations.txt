@@ -1,0 +1,25 @@
+Deployment ID:
+
+AKfycbyfZNukDsHBpwWEmnE-pBiDKtlPP5ppWNMZRaMX1557nuVX19PNb0UIIB-Cdgo07EJMZg
+
+WEB APP URL:
+
+https://script.google.com/a/macros/jerseystem.org/s/AKfycbyfZNukDsHBpwWEmnE-pBiDKtlPP5ppWNMZRaMX1557nuVX19PNb0UIIB-Cdgo07EJMZg/exec
+
+Library URL:
+
+https://script.google.com/macros/library/d/1bflH80piRUaSYmrOP5myTuHY6s-udeGrg6plHcV_xuAWDBwNEimA5FWk/1
+
+Executed as:
+
+Me(darius.quick@jerseystem.org)
+
+Who has access:
+
+Anyone within JerseySTEM
+
+Authorized Users:
+
+Darius Quick(darius.quick@jerseystem.org)
+
+Marcel Blonk(marcel.blonk@jerseystem.org)
