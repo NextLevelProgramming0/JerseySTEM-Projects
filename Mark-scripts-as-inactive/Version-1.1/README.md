@@ -4,7 +4,7 @@
 
 Mark Scripts as Inactive (BPA-742) is a Google Apps Script and MySQL project developed for JerseySTEM's **Tech Business Process Automation (Tech.BPA)** team.
 
-It gives authorized team members a way to update the script tracker from a Slack alert when an automation has been retired. The project builds on the [Script Tracker Monitor](../Script-Tracker-Monitor/) workflow by adding a confirmation page and a database update.
+It gives authorized team members a way to update the script tracker from a Slack alert when an automation has been retired. The project builds on the [Script Tracker Monitor](../../Script-Tracker-Monitor/) workflow by adding a confirmation page and a database update.
 
 ---
 
